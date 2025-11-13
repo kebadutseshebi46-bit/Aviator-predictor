@@ -1,0 +1,27 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Aviator Predictor</title>
+</head>
+<body>
+  <h1>Recent Multipliers</h1>
+  <div id="data"></div>
+  <h2>Simple “next” guess (avg of last 5): <span id="pred"></span></h2>
+
+  <script>
+    fetch('aviator_history.csv')
+      .then(r => r.text())
+      .then(txt => {
+        const rows = txt.split('\n')
+                       .slice(1)               // drop header
+                       .map(l => +l)           // turn into numbers
+                       .filter(v => !isNaN(v)); // ignore blanks
+        const last5 = rows.slice(-5);
+        const avg = last5.reduce((a, b) => a + b) / last5.length;
+        document.getElementById('pred').textContent = avg.toFixed(2);
+        document.getElementById('data').textContent = rows.join(', ');
+      });
+  </script>
+</body>
+</html>
